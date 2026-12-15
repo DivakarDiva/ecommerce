@@ -8,6 +8,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { orderService } from '../services/orderService';
 import { useToast } from '../context/ToastContext';
+import { formatINR } from '../utils/currency';
 
 const MyOrdersPage = () => {
   const [orders, setOrders] = useState([]);
@@ -122,7 +123,7 @@ const MyOrdersPage = () => {
                       </div>
                       <div>
                         <span className="order-meta-label">Total Amount</span>
-                        <span className="order-amount-text">${parseFloat(order.total_amount).toFixed(2)}</span>
+                        <span className="order-amount-text">{formatINR(order.total_amount)}</span>
                       </div>
                       <div>
                         <span className="order-meta-label">Payment</span>
@@ -153,11 +154,11 @@ const MyOrdersPage = () => {
                           <div className="order-item-details">
                             <h4 className="order-item-title">{item.product_name}</h4>
                             <p className="order-item-qty-price">
-                              Qty: {item.quantity} × ${parseFloat(item.price).toFixed(2)}
+                              Qty: {item.quantity} × {formatINR(item.price)}
                             </p>
                           </div>
                           <span className="order-item-line-total">
-                            ${parseFloat(item.total_price).toFixed(2)}
+                            {formatINR(item.total_price)}
                           </span>
                         </div>
                       ))}

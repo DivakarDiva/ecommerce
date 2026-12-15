@@ -201,7 +201,7 @@ const HomePage = () => {
           <div className="value-card">
             <div className="value-icon-box">🚚</div>
             <h3>Fast Free Doorstep Delivery</h3>
-            <p>Orders over $50 qualify for automated free priority courier shipping nationwide.</p>
+            <p>Orders over ₹50 qualify for automated free priority courier shipping nationwide.</p>
           </div>
           <div className="value-card">
             <div className="value-icon-box">⚡</div>

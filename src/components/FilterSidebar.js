@@ -121,7 +121,7 @@ const FilterSidebar = ({
 
       {/* 3. Price Range Filter */}
       <div className="filter-section">
-        <h4 className="filter-section-title">Price Range ($)</h4>
+        <h4 className="filter-section-title">Price Range (₹)</h4>
         <form onSubmit={handlePriceApply} className="price-filter-form">
           <div className="price-inputs-row">
             <input

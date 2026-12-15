@@ -6,6 +6,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { adminService } from '../../services/adminService';
+import { formatINR } from '../../utils/currency';
 
 const AdminDashboardPage = () => {
   const [data, setData] = useState({
@@ -74,7 +75,7 @@ const AdminDashboardPage = () => {
             <div className="kpi-icon-wrap">💰</div>
             <div className="kpi-info">
               <span className="kpi-label">Delivered Revenue</span>
-              <strong className="kpi-value">${(stats.totalRevenue || 0).toFixed(2)}</strong>
+              <strong className="kpi-value">{formatINR(stats.totalRevenue || 0)}</strong>
               <span className="kpi-subtext">Collected via Cash on Delivery</span>
             </div>
           </div>
@@ -160,7 +161,7 @@ const AdminDashboardPage = () => {
                           <div>{ord.customer_name}</div>
                           <small className="text-muted">{ord.customer_email}</small>
                         </td>
-                        <td>${parseFloat(ord.total_amount).toFixed(2)}</td>
+                        <td>{formatINR(ord.total_amount)}</td>
                         <td>
                           <span className={`status-pill status-${ord.order_status.toLowerCase().replace(/\s+/g, '-')}`}>
                             {ord.order_status}
@@ -196,7 +197,7 @@ const AdminDashboardPage = () => {
                   <div key={prod.id} className="low-stock-item">
                     <div className="low-stock-meta">
                       <span className="low-stock-name">{prod.name}</span>
-                      <span className="low-stock-price">${parseFloat(prod.selling_price).toFixed(2)}</span>
+                      <span className="low-stock-price">{formatINR(prod.selling_price)}</span>
                     </div>
                     <span className="low-stock-badge">
                       {prod.stock_quantity === 0 ? 'Out of Stock' : `Only ${prod.stock_quantity} left`}

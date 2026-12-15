@@ -12,6 +12,7 @@ import { productService } from '../services/productService';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { formatINR } from '../utils/currency';
 
 const ProductDetailPage = () => {
   const { identifier } = useParams();
@@ -202,12 +203,12 @@ const ProductDetailPage = () => {
             {/* Pricing Section */}
             <div className="detail-price-box">
               <div className="price-main-row">
-                <span className="price-selling">${sellingPrice.toFixed(2)}</span>
+                <span className="price-selling">{formatINR(sellingPrice)}</span>
                 {discount > 0 && originalPrice > sellingPrice && (
-                  <span className="price-original">${originalPrice.toFixed(2)}</span>
+                  <span className="price-original">{formatINR(originalPrice)}</span>
                 )}
                 {discount > 0 && (
-                  <span className="price-discount-pill">Save ${savings.toFixed(2)}</span>
+                  <span className="price-discount-pill">Save {formatINR(savings)}</span>
                 )}
               </div>
               <p className="price-tax-note">Inclusive of all applicable taxes</p>
@@ -264,7 +265,7 @@ const ProductDetailPage = () => {
                     ? 'Sold Out'
                     : addingToCart
                     ? 'Adding to Cart...'
-                    : `Add to Cart • $${(sellingPrice * quantity).toFixed(2)}`}
+                    : `Add to Cart • ${formatINR(sellingPrice * quantity)}`}
                 </button>
               </div>
             </div>
@@ -282,7 +283,7 @@ const ProductDetailPage = () => {
                 <span className="highlight-icon">🚚</span>
                 <div>
                   <strong>Doorstep Courier Dispatch</strong>
-                  <p>Free delivery on orders $50 and above.</p>
+                  <p>Free delivery on orders ₹50 and above.</p>
                 </div>
               </div>
               <div className="highlight-item">

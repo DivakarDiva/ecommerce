@@ -3549,6 +3549,11 @@ input, select, textarea {
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes fadeInCentered {
+  from { opacity: 0; transform: translate(-50%, -6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
 /* =============================================================================
    Footer Component
    ============================================================================= */
@@ -3930,6 +3935,16 @@ input, select, textarea {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.order-items-column,
+.listing-main,
+.cart-items-list,
+.content-card {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .shipping-address-content p {
@@ -4266,9 +4281,31 @@ input, select, textarea {
     font-size: 0.82rem;
   }
   .user-dropdown-menu {
-    right: -40px;
-    width: 220px;
-    max-width: calc(100vw - 24px);
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: calc(100vw - 28px);
+    max-width: 340px;
+    z-index: 999;
+    padding: 12px 0;
+    animation: fadeInCentered 0.15s ease;
+    text-align: center;
+  }
+  .dropdown-user-header {
+    align-items: center;
+    text-align: center;
+    padding: 10px 16px;
+  }
+  .dropdown-role-badge {
+    align-self: center;
+  }
+  .dropdown-item {
+    text-align: center;
+    padding: 12px 16px;
+    font-size: 0.96rem;
+    font-weight: 600;
   }
 
   /* Keep Search Bar Accessible on Mobile */
@@ -4528,7 +4565,7 @@ input, select, textarea {
     grid-template-columns: 1fr;
   }
 
-  /* Order Tracking Vertical Timeline on Mobile */
+  /* Order Tracking Vertical Timeline & Mobile Ordered Items Cards */
   .timeline-track {
     flex-direction: column;
     align-items: flex-start;
@@ -4546,6 +4583,100 @@ input, select, textarea {
   }
   .step-label {
     font-size: 0.88rem;
+  }
+
+  /* Prevent Order Items Table & Cancel Button from clipping off-screen */
+  .items-table-wrapper {
+    overflow-x: visible;
+  }
+  .items-table {
+    min-width: 0;
+    width: 100%;
+    display: block;
+  }
+  .items-table thead {
+    display: none;
+  }
+  .items-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .items-table tr {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: #f8fafc;
+    padding: 12px;
+    width: 100%;
+  }
+  .items-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+    gap: 10px;
+  }
+  .items-table td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .items-table td.item-prod-cell {
+    justify-content: flex-start;
+    text-align: left;
+    padding-top: 0;
+    padding-bottom: 10px;
+  }
+  .items-table td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .order-cancellation-prompt {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+  .order-cancellation-prompt .btn-outline-danger {
+    width: 100%;
+  }
+
+  /* My Orders Mobile Layout */
+  .order-card-header {
+    padding: 14px;
+  }
+  .order-meta-group {
+    gap: 14px;
+  }
+  .order-items-preview-list {
+    padding: 14px;
+  }
+  .order-item-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .order-item-details {
+    min-width: 0;
+    flex: 1 1 160px;
+  }
+  .order-card-footer {
+    padding: 12px 14px;
+  }
+  .order-actions-group {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .btn-cancel-order,
+  .btn-view-order {
+    flex: 1;
+    text-align: center;
   }
 
   /* Admin Mobile */

@@ -247,7 +247,7 @@ const ProductListingPage = () => {
 
                 {(activeFilters.min_price || activeFilters.max_price) && (
                   <span className="filter-chip">
-                    Price: ${activeFilters.min_price || '0'} - ${activeFilters.max_price || '∞'}
+                    Price: ₹{activeFilters.min_price || '0'} - ₹{activeFilters.max_price || '∞'}
                     <button
                       type="button"
                       onClick={() => updateFilters({ min_price: undefined, max_price: undefined })}

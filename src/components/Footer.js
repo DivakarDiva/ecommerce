@@ -34,7 +34,7 @@ const Footer = () => {
           <div className="trust-item">
             <span className="trust-icon">🚚</span>
             <div className="trust-text">
-              <h4>Free Shipping Over $50</h4>
+              <h4>Free Shipping Over ₹50</h4>
               <p>Direct doorstep delivery nationwide</p>
             </div>
           </div>

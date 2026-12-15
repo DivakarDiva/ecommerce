@@ -11,6 +11,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { orderService } from '../services/orderService';
 import { authService } from '../services/authService';
+import { formatINR } from '../utils/currency';
 
 const CheckoutPage = () => {
   const { items, summary, clearCart } = useCart();
@@ -375,11 +376,11 @@ const CheckoutPage = () => {
                     <div className="checkout-item-meta">
                       <span className="checkout-item-name">{item.name}</span>
                       <span className="checkout-item-sub">
-                        Qty: {item.quantity} × ${parseFloat(item.price).toFixed(2)}
+                        Qty: {item.quantity} × {formatINR(item.price)}
                       </span>
                     </div>
                     <span className="checkout-item-total">
-                      ${(parseFloat(item.price) * item.quantity).toFixed(2)}
+                      {formatINR(parseFloat(item.price) * item.quantity)}
                     </span>
                   </div>
                 ))}
@@ -389,13 +390,13 @@ const CheckoutPage = () => {
 
               <div className="summary-row">
                 <span>Items Subtotal</span>
-                <span>${summary.subtotal.toFixed(2)}</span>
+                <span>{formatINR(summary.subtotal)}</span>
               </div>
 
               {summary.discountSavings > 0 && (
                 <div className="summary-row text-green">
                   <span>Discounts Applied</span>
-                  <span>-${summary.discountSavings.toFixed(2)}</span>
+                  <span>-{formatINR(summary.discountSavings)}</span>
                 </div>
               )}
 
@@ -405,7 +406,7 @@ const CheckoutPage = () => {
                   {summary.deliveryCharge === 0 ? (
                     <strong className="text-green">FREE</strong>
                   ) : (
-                    `$${summary.deliveryCharge.toFixed(2)}`
+                    formatINR(summary.deliveryCharge)
                   )}
                 </span>
               </div>
@@ -414,7 +415,7 @@ const CheckoutPage = () => {
 
               <div className="summary-row total-row">
                 <span>Total Amount Due (COD)</span>
-                <span className="total-amount">${summary.totalAmount.toFixed(2)}</span>
+                <span className="total-amount">{formatINR(summary.totalAmount)}</span>
               </div>
 
               <button
@@ -427,7 +428,7 @@ const CheckoutPage = () => {
               </button>
 
               <p className="order-security-note">
-                🔒 By placing this order, you agree to pay the total amount of <strong>${summary.totalAmount.toFixed(2)}</strong> in cash upon delivery.
+                🔒 By placing this order, you agree to pay the total amount of <strong>{formatINR(summary.totalAmount)}</strong> in cash upon delivery.
               </p>
             </div>
           </div>

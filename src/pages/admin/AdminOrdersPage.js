@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { adminService } from '../../services/adminService';
 import { useToast } from '../../context/ToastContext';
 import Pagination from '../../components/Pagination';
+import { formatINR } from '../../utils/currency';
 
 const AdminOrdersPage = () => {
   const [orders, setOrders] = useState([]);
@@ -166,7 +167,7 @@ const AdminOrdersPage = () => {
                         </span>
                       </td>
                       <td>
-                        <strong className="order-price-val">${parseFloat(ord.total_amount).toFixed(2)}</strong>
+                        <strong className="order-price-val">{formatINR(ord.total_amount)}</strong>
                       </td>
                       <td>
                         <select
@@ -251,9 +252,9 @@ const AdminOrdersPage = () => {
                   <h4>Billing & Status</h4>
                   <p><strong>Payment Method:</strong> {selectedOrder.payment_method}</p>
                   <p><strong>Payment Status:</strong> {selectedOrder.payment_status}</p>
-                  <p><strong>Subtotal:</strong> ${parseFloat(selectedOrder.subtotal).toFixed(2)}</p>
-                  <p><strong>Delivery Fee:</strong> ${parseFloat(selectedOrder.delivery_charge).toFixed(2)}</p>
-                  <p><strong>Total Due (COD):</strong> ${parseFloat(selectedOrder.total_amount).toFixed(2)}</p>
+                  <p><strong>Subtotal:</strong> {formatINR(selectedOrder.subtotal)}</p>
+                  <p><strong>Delivery Fee:</strong> {formatINR(selectedOrder.delivery_charge)}</p>
+                  <p><strong>Total Due (COD):</strong> {formatINR(selectedOrder.total_amount)}</p>
                 </div>
               </div>
 
@@ -271,10 +272,10 @@ const AdminOrdersPage = () => {
                   {selectedOrder.items &&
                     selectedOrder.items.map((it) => (
                       <tr key={it.id}>
-                        <td>{it.product_name}</td>
-                        <td>${parseFloat(it.price).toFixed(2)}</td>
-                        <td>{it.quantity}</td>
-                        <td className="text-right">${parseFloat(it.total_price).toFixed(2)}</td>
+                        <td data-label="Product">{it.product_name}</td>
+                        <td data-label="Price">{formatINR(it.price)}</td>
+                        <td data-label="Quantity">{it.quantity}</td>
+                        <td data-label="Total" className="text-right">{formatINR(it.total_price)}</td>
                       </tr>
                     ))}
                 </tbody>

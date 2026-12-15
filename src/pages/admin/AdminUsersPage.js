@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { adminService } from '../../services/adminService';
 import { useToast } from '../../context/ToastContext';
 import Pagination from '../../components/Pagination';
+import { formatINR } from '../../utils/currency';
 
 const AdminUsersPage = () => {
   const [users, setUsers] = useState([]);
@@ -132,7 +133,7 @@ const AdminUsersPage = () => {
                         <span className="items-count-badge">{u.total_orders || 0} orders</span>
                       </td>
                       <td>
-                        <strong>${parseFloat(u.total_spent || 0).toFixed(2)}</strong>
+                        <strong>{formatINR(u.total_spent || 0)}</strong>
                       </td>
                       <td>
                         <span className={`status-pill status-${u.status}`}>

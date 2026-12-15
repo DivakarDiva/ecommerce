@@ -44,7 +44,7 @@ const HeroBanner = () => {
             <span className="feature-icon">⚡</span>
             <div>
               <strong>Fast Dispatch</strong>
-              <span>Free delivery on orders over $50</span>
+              <span>Free delivery on orders over ₹50</span>
             </div>
           </div>
           <div className="feature-pill">

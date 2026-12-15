@@ -6,6 +6,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import { orderService } from '../services/orderService';
+import { formatINR } from '../utils/currency';
 
 const OrderConfirmationPage = () => {
   const { orderNumber } = useParams();
@@ -69,7 +70,7 @@ const OrderConfirmationPage = () => {
               <div>
                 <span className="meta-label">Amount Payable on Delivery:</span>
                 <strong className="text-highlight">
-                  ${parseFloat(order.total_amount || order.totalAmount || 0).toFixed(2)}
+                  {formatINR(order.total_amount || order.totalAmount || 0)}
                 </strong>
               </div>
               <div>

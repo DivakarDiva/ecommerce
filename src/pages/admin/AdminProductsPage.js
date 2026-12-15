@@ -9,6 +9,7 @@ import { adminService } from '../../services/adminService';
 import { productService } from '../../services/productService';
 import { useToast } from '../../context/ToastContext';
 import Pagination from '../../components/Pagination';
+import { formatINR } from '../../utils/currency';
 
 const AdminProductsPage = () => {
   const [products, setProducts] = useState([]);
@@ -241,10 +242,10 @@ const AdminProductsPage = () => {
                         </td>
                         <td>{p.category_name || '-'}</td>
                         <td>{p.brand_name || '-'}</td>
-                        <td>${parseFloat(p.original_price).toFixed(2)}</td>
+                        <td>{formatINR(p.original_price)}</td>
                         <td>{parseFloat(p.discount_percentage || 0)}%</td>
                         <td>
-                          <strong>${parseFloat(p.selling_price).toFixed(2)}</strong>
+                          <strong>{formatINR(p.selling_price)}</strong>
                         </td>
                         <td>
                           <span className={`stock-status-pill ${p.stock_quantity < 10 ? 'stock-low' : 'stock-ok'}`}>
@@ -344,7 +345,7 @@ const AdminProductsPage = () => {
 
               <div className="form-row three-cols">
                 <div className="form-group">
-                  <label>Original Price ($) *</label>
+                  <label>Original Price (₹) *</label>
                   <input
                     type="number"
                     step="0.01"

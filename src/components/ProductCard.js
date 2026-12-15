@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import StarRating from './StarRating';
 import { useCart } from '../context/CartContext';
+import { formatINR } from '../utils/currency';
 
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
@@ -86,9 +87,9 @@ const ProductCard = ({ product }) => {
           </div>
 
           <div className="product-pricing">
-            <span className="selling-price">${sellingPrice.toFixed(2)}</span>
+            <span className="selling-price">{formatINR(sellingPrice)}</span>
             {discount > 0 && originalPrice > sellingPrice && (
-              <span className="original-price">${originalPrice.toFixed(2)}</span>
+              <span className="original-price">{formatINR(originalPrice)}</span>
             )}
           </div>
         </div>

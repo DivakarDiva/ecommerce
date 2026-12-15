@@ -3,7 +3,7 @@
  * Modern header with global product search, live cart counter, user authentication dropdown, and category menu.
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
@@ -17,6 +17,21 @@ const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const userDropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (userDropdownRef.current && !userDropdownRef.current.contains(event.target)) {
+        setUserMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('touchstart', handleOutsideClick);
+    };
+  }, []);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -48,7 +63,7 @@ const Navbar = () => {
       {/* Top Promotion Notice Bar */}
       <div className="top-notice-bar">
         <div className="top-notice-inner">
-          <span>✨ <strong>Free Standard Delivery</strong> on all orders over $50</span>
+          <span>✨ <strong>Free Standard Delivery</strong> on all orders over ₹50</span>
           <span className="notice-separator">•</span>
           <span>🛡️ <strong>Cash on Delivery (COD)</strong> exclusively supported</span>
           <span className="notice-separator">•</span>
@@ -112,12 +127,12 @@ const Navbar = () => {
           <div className="nav-actions">
             {/* User Account Menu */}
             {isAuthenticated ? (
-              <div className="user-dropdown-container">
+              <div className="user-dropdown-container" ref={userDropdownRef}>
                 <button
                   type="button"
                   className="user-menu-trigger"
-                  onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  onBlur={() => setTimeout(() => setUserMenuOpen(false), 250)}
+                  onClick={() => setUserMenuOpen((prev) => !prev)}
+                  aria-expanded={userMenuOpen}
                 >
                   {user.avatar ? (
                     <img src={user.avatar} alt={user.name} className="user-avatar-img" />

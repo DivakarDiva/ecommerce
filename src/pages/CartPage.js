@@ -7,6 +7,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { formatINR } from '../utils/currency';
 
 const CartPage = () => {
   const { items, summary, updateQuantity, removeFromCart, clearCart } = useCart();
@@ -52,7 +53,7 @@ const CartPage = () => {
           <div className="progress-text-row">
             {amountNeededForFreeShipping > 0 ? (
               <span>
-                Add <strong>${amountNeededForFreeShipping.toFixed(2)}</strong> more to qualify for <strong>FREE Doorstep Delivery</strong>!
+                Add <strong>{formatINR(amountNeededForFreeShipping)}</strong> more to qualify for <strong>FREE Doorstep Delivery</strong>!
               </span>
             ) : (
               <span className="free-shipping-unlocked">
@@ -107,7 +108,7 @@ const CartPage = () => {
                 {/* Unit Price Col */}
                 <div className="cart-price-col">
                   <span className="mobile-col-label">Price:</span>
-                  <span className="col-val">${parseFloat(item.price).toFixed(2)}</span>
+                  <span className="col-val">{formatINR(item.price)}</span>
                 </div>
 
                 {/* Quantity Col */}
@@ -138,7 +139,7 @@ const CartPage = () => {
                 <div className="cart-total-col">
                   <span className="mobile-col-label">Total:</span>
                   <span className="col-val font-semibold">
-                    ${(parseFloat(item.price) * item.quantity).toFixed(2)}
+                    {formatINR(parseFloat(item.price) * item.quantity)}
                   </span>
                 </div>
               </div>
@@ -161,13 +162,13 @@ const CartPage = () => {
 
               <div className="summary-row">
                 <span>Subtotal ({summary.totalItemsCount || items.length} items)</span>
-                <span>${summary.subtotal.toFixed(2)}</span>
+                <span>{formatINR(summary.subtotal)}</span>
               </div>
 
               {summary.discountSavings > 0 && (
                 <div className="summary-row text-green">
                   <span>Discount Savings</span>
-                  <span>-${summary.discountSavings.toFixed(2)}</span>
+                  <span>-{formatINR(summary.discountSavings)}</span>
                 </div>
               )}
 
@@ -177,7 +178,7 @@ const CartPage = () => {
                   {summary.deliveryCharge === 0 ? (
                     <strong className="text-green">FREE</strong>
                   ) : (
-                    `$${summary.deliveryCharge.toFixed(2)}`
+                    formatINR(summary.deliveryCharge)
                   )}
                 </span>
               </div>
@@ -186,7 +187,7 @@ const CartPage = () => {
 
               <div className="summary-row total-row">
                 <span>Final Payable Amount</span>
-                <span className="total-amount">${summary.totalAmount.toFixed(2)}</span>
+                <span className="total-amount">{formatINR(summary.totalAmount)}</span>
               </div>
 
               {/* COD Payment Highlight */}

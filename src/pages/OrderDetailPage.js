@@ -7,6 +7,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { orderService } from '../services/orderService';
 import { useToast } from '../context/ToastContext';
+import { formatINR } from '../utils/currency';
 
 const OrderDetailPage = () => {
   const { identifier } = useParams();
@@ -158,10 +159,10 @@ const OrderDetailPage = () => {
                               )}
                             </div>
                           </td>
-                          <td>${parseFloat(item.price).toFixed(2)}</td>
-                          <td>{item.quantity}</td>
-                          <td className="text-right font-semibold">
-                            ${parseFloat(item.total_price).toFixed(2)}
+                          <td data-label="Price">{formatINR(item.price)}</td>
+                          <td data-label="Quantity">{item.quantity}</td>
+                          <td data-label="Line Total" className="text-right font-semibold">
+                            {formatINR(item.total_price)}
                           </td>
                         </tr>
                       ))}
@@ -233,7 +234,7 @@ const OrderDetailPage = () => {
               <div className="order-price-breakdown">
                 <div className="price-row">
                   <span>Subtotal:</span>
-                  <span>${parseFloat(order.subtotal).toFixed(2)}</span>
+                  <span>{formatINR(order.subtotal)}</span>
                 </div>
                 <div className="price-row">
                   <span>Delivery Charges:</span>
@@ -241,20 +242,20 @@ const OrderDetailPage = () => {
                     {parseFloat(order.delivery_charge) === 0 ? (
                       <strong className="text-green">FREE</strong>
                     ) : (
-                      `$${parseFloat(order.delivery_charge).toFixed(2)}`
+                      formatINR(order.delivery_charge)
                     )}
                   </span>
                 </div>
                 {parseFloat(order.discount_amount) > 0 && (
                   <div className="price-row text-green">
                     <span>Discount:</span>
-                    <span>-${parseFloat(order.discount_amount).toFixed(2)}</span>
+                    <span>-{formatINR(order.discount_amount)}</span>
                   </div>
                 )}
                 <hr className="sidebar-divider" />
                 <div className="price-row total-price-row">
                   <span>Total Due (COD):</span>
-                  <span className="final-sum">${parseFloat(order.total_amount).toFixed(2)}</span>
+                  <span className="final-sum">{formatINR(order.total_amount)}</span>
                 </div>
               </div>
             </div>
